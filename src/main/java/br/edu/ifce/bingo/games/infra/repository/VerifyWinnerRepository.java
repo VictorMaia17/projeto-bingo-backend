@@ -44,15 +44,19 @@ public class VerifyWinnerRepository implements IVerifyWinnerRepository {
     }
 
     @Override
-    public void updateGameByIdToWinnerTrue(String gameId) {
-        final var query = Query.query(Criteria.where("gameId").is(gameId));
+    public boolean updateGameByIdToWinnerTrue(String gameId) {
+        final var query = Query.query(
+                Criteria.where("gameId").is(gameId).and("hasWinner").is(false)
+        );
         final var update = new Update().set("hasWinner", true);
-        database.updateFirst(query, update, GameDocument.class);
+        return database.updateFirst(query, update, GameDocument.class).getModifiedCount() == 1;
     }
 
     @Override
-    public void updateSheetsToWinnerTrue(List<String> hashes) {
-        final var query = Query.query(Criteria.where("hash").in(hashes));
+    public void updateSheetsToWinnerTrue(String gameId, List<String> hashes) {
+        final var query = Query.query(
+                Criteria.where("gameId").is(gameId).and("hash").in(hashes)
+        );
         final var update = new Update().set("winner", true);
         database.updateMulti(query, update, SheetDocument.class);
     }

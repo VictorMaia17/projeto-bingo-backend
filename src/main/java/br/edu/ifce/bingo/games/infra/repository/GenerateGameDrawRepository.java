@@ -8,6 +8,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
 import java.util.Optional;
 
 @Component
@@ -30,16 +31,20 @@ public class GenerateGameDrawRepository implements IGenerateDrawNumberRepository
 
         final var game = new GameEntity(
                 document.gameId(),
-                document.numbers(),
+                document.numbers() == null ? Map.of() : document.numbers(),
                 document.hasWinner()
         );
         return Optional.of(game);
     }
 
     @Override
-    public void update(GameEntity game) {
-        final var query = Query.query(Criteria.where("gameId").is(game.gameId()));
-        final var update = new Update().set("numbers", game.numbers());
-        database.updateFirst(query, update, GameDocument.class);
+    public boolean addNumber(String gameId, int number) {
+        final var query = Query.query(
+                Criteria.where("gameId").is(gameId)
+                        .and("hasWinner").is(false)
+                        .and("numbers." + number).exists(false)
+        );
+        final var update = new Update().set("numbers." + number, true);
+        return database.updateFirst(query, update, GameDocument.class).getModifiedCount() == 1;
     }
 }

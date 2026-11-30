@@ -1,11 +1,13 @@
 package br.edu.ifce.bingo.games.application.consumers;
 
-import br.edu.ifce.bingo.games.domain.models.DrawNumberGenerated;
+import br.edu.ifce.bingo.events.domain.DrawNumberGenerated;
 import br.edu.ifce.bingo.games.domain.usecases.verify_wineer.IVerifyWinnerUseCase;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
 
-@Configuration
+@Component
+@Order(2)
 public class VerifyWinnerWhenANumberIsGenerated {
 
     private final IVerifyWinnerUseCase verifyWinnerUseCase;

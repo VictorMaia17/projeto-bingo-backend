@@ -7,7 +7,7 @@ import java.util.List;
 public interface IVerifyWinnerRepository {
 
     List<SheetEntity> findSheetByGameId(String gameId);
-    void updateGameByIdToWinnerTrue(String gameId);
-    void updateSheetsToWinnerTrue(List<String> hashes);
+    boolean updateGameByIdToWinnerTrue(String gameId);
+    void updateSheetsToWinnerTrue(String gameId, List<String> hashes);
 
 }

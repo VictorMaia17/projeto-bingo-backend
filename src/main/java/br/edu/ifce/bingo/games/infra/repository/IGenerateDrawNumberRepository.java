@@ -6,5 +6,5 @@ import java.util.Optional;
 
 public interface IGenerateDrawNumberRepository {
     Optional<GameEntity> findGameByGameId(String gameId);
-    void update(GameEntity game);
+    boolean addNumber(String gameId, int number);
 }
