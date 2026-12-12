@@ -7,8 +7,8 @@ arquivo Compose:
 
 ```bash
 docker compose -f 'docker -compose.yml' up -d
-export MONGODB_USERNAME='<usuario>'
-export MONGODB_PASSWORD='<senha>'
+export MONGODB_USERNAME='admin'
+export MONGODB_PASSWORD='admin'
 ./gradlew bootRun
 ```
 
