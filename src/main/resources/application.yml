@@ -1,8 +1,7 @@
+
 spring:
-  mongodb:
-    host: localhost
-    port: 27017
-    database: bingo
-    authentication-database: admin
-    username: admin
-    password: admin
+    mongodb:
+      uri: ${MONGODB_URI}
+
+server:
+  port: ${PORT:8080}

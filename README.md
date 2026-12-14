@@ -6,7 +6,7 @@ Inicie o banco e informe à aplicação o mesmo usuário e senha configurados no
 arquivo Compose:
 
 ```bash
-docker compose -f 'docker -compose.yml' up -d
+docker compose -f 'docker-compose.yml' up -d
 export MONGODB_USERNAME='admin'
 export MONGODB_PASSWORD='admin'
 ./gradlew bootRun
